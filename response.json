@@ -1,4 +1,0 @@
-{"statusCode": 500, "body": "An error occurred (AWS.SimpleQueueService.NonExistentQueue) when calling the GetQueueUrl operation: The specified queue does not exist."}{
-    "StatusCode": 200,
-    "ExecutedVersion": "$LATEST"
-}
