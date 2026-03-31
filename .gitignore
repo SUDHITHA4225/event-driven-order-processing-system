@@ -1,0 +1,5 @@
+.localstack/
+__pycache__/
+*.zip
+response.json
+.env
