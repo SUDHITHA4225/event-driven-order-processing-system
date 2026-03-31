@@ -1,0 +1,24 @@
+service: ecommerce-eda
+
+provider:
+  name: aws
+  runtime: python3.9
+
+functions:
+  orderCreator:
+    handler: src/order_creator_lambda/app.lambda_handler
+    events:
+      - http:
+          path: orders
+          method: post
+
+  orderProcessor:
+    handler: src/order_processor_lambda/app.lambda_handler
+    events:
+      - sqs:
+          arn: arn:aws:sqs:us-east-1:000000000000:OrderProcessingQueue
+
+  notificationService:
+    handler: src/notification_service_lambda/app.lambda_handler
+    events:
+      - sns: OrderStatusNotifications
